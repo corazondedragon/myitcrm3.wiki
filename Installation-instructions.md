@@ -105,3 +105,18 @@ bundle exec rake assets:precompile
 
 
 Restart nginx with sudo /etc/init.d/nginx restart
+
+--------
+
+Additional installation notes:
+
+The following issues cropped up from a fresh install of Ubuntu server 12.04 LTS
+
+running the rake task: This had an error and I have since lost the error message. it turns out that I didnt have a mysql adapter and there were some dependancies that were missing. So to install the dependancies:
+sudo apt-get install libmysqlclient-dev libmysqlclient18
+then I added mysql2 and scrypt to the gem list in Gemfile
+then bundle install
+Then i went back to bundle exec rake assets:precompile and it worked, whatever it does I dont really know.
+Then I had to populate the database. Do the following:
+RAILS_ENV=production rake db:setup 
+(production if you are on the server, development if local)
