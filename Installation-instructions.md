@@ -27,8 +27,8 @@ Install Nginx with Passenger
 Since we’ll be using Nginx for serving our application, we’re going to install it using the latest package from a user repository:
 sudo gem install passenger
 sudo passenger-install-nginx-module
-# Choose "download, compile, and install Nginx for me" 
-# Accept defaults for any other questions it asks you
+- Choose "download, compile, and install Nginx for me" 
+- Accept defaults for any other questions it asks you
 
 
 Next we want to setup a script to allow us to control Nginx. We’re going to grab this from Linode:
@@ -61,12 +61,12 @@ After this, I recommend checking out Deploying To A VPS by Ryan Bates for settin
 Setup your database
 Our next step is installing our database server. I’d recommend using PostgreSQL but many of you may prefer MySQL. Take your pick:
 MySQL
-# MySQL (instead of PostgreSQL)
+- MySQL (instead of PostgreSQL)
 apt-get -y install mysql-server mysql-client libmysqlclient-dev
 mysql -u root -p
-# create database blog_production;
-# grant all on blog_production.* to blog@localhost identified by 'secret';
-# exit
+ create database blog_production;
+ grant all on blog_production.* to blog@localhost identified by 'secret';
+ exit
 
 
 OR
